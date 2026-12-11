@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Absen | Princeshop</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101014;
+      --surface: #19191f;
+      --surface-raised: #202027;
+      --line: rgba(255, 255, 255, .09);
+      --gold: #f5c84b;
+      --gold-soft: rgba(245, 200, 75, .12);
+      --pink: #f34d91;
+      --muted: #a4a2ad;
+      --text: #f8f7fb;
+      --success: #72d6a1;
+      --danger: #ff8296;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 20px 40px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(245, 200, 75, .13), transparent 44%),
+        var(--bg);
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .shell { width: min(100%, 980px); margin: 0 auto; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(245, 200, 75, .5);
+      border-radius: 17px;
+      color: var(--gold);
+      background: linear-gradient(145deg, rgba(245, 200, 75, .17), rgba(245, 200, 75, .04));
+      font-size: 25px;
+      box-shadow: 0 8px 28px rgba(245, 200, 75, .08);
+    }
+
+    .brand-name {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 900;
+      letter-spacing: .075em;
+      line-height: 1.1;
+    }
+
+    .brand-caption { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .035), transparent 52%), var(--surface);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    }
+
+    .login-panel { width: min(100%, 440px); margin: 0 auto; padding: 30px; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    .login-title { margin-bottom: 8px; font-size: 25px; letter-spacing: -.025em; }
+    .subcopy { margin-bottom: 24px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .field-label { display: block; margin-bottom: 9px; color: #d7d4df; font-size: 13px; font-weight: 700; }
+
+    input {
+      width: 100%;
+      min-height: 54px;
+      padding: 0 16px;
+      border: 1px solid rgba(245, 200, 75, .3);
+      border-radius: 13px;
+      outline: none;
+      color: var(--text);
+      background: #111116;
+      font-size: 18px;
+      letter-spacing: .18em;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 200, 75, .13); }
+    input::placeholder { color: #777580; letter-spacing: .04em; }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+    }
+
+    .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:focus-visible { outline: 3px solid rgba(245, 200, 75, .45); outline-offset: 2px; }
+    .btn:disabled { cursor: not-allowed; filter: saturate(.35); opacity: .53; }
+    .btn-block { width: 100%; margin-top: 14px; }
+    .btn-primary { color: #fff; background: linear-gradient(115deg, #ed3881, #fa5795); box-shadow: 0 9px 22px rgba(243, 77, 145, .16); }
+    .btn-gold { color: #18140a; background: linear-gradient(115deg, #f3c342, #ffdb70); }
+    .btn-quiet { border-color: var(--line); color: #e4e1e9; background: #292930; }
+    .btn-complete { border-color: rgba(114, 214, 161, .25); color: #a3e6bf; background: rgba(114, 214, 161, .09); }
+    .message { min-height: 20px; margin: 12px 0 0; color: var(--danger); font-size: 13px; text-align: center; }
+
+    [hidden] { display: none !important; }
+
+    .dashboard { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; }
+    .summary, .attendance { padding: 24px; }
+    .summary { display: flex; flex-direction: column; }
+    .user-row { display: flex; align-items: center; gap: 13px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .user-avatar {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 15px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      font-size: 20px;
+    }
+    .user-label { margin: 0 0 4px; color: var(--muted); font-size: 12px; }
+    .user-name { overflow-wrap: anywhere; margin: 0; font-size: 18px; font-weight: 800; }
+    .time-card {
+      margin-top: 18px;
+      padding: 19px;
+      border: 1px solid rgba(245, 200, 75, .16);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(245, 200, 75, .08), rgba(245, 200, 75, .015));
+      text-align: center;
+    }
+    .time-label { margin: 0 0 3px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .clock { color: var(--gold); font-size: clamp(40px, 8vw, 54px); font-weight: 850; letter-spacing: -.055em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .date { margin: 7px 0 0; color: #cbc8d2; font-size: 13px; }
+    .logout { width: 100%; margin-top: 18px; }
+    .reminder { margin: 14px 0 0; color: #c4bdab; font-size: 12px; line-height: 1.55; }
+    .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .section-title { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+    .section-note { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .camera-frame {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      min-height: 195px;
+      place-items: center;
+      border: 1px solid rgba(245, 200, 75, .2);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at center, rgba(245, 200, 75, .065), transparent 47%),
+        #111116;
+    }
+    .camera-placeholder { padding: 24px; color: var(--muted); font-size: 13px; text-align: center; }
+    .camera-placeholder span { display: block; margin-bottom: 7px; color: var(--gold); font-size: 27px; }
+    video, #hasilFoto { display: block; width: 100%; max-height: 360px; object-fit: cover; }
+    #hasilFoto { display: none; }
+    .photo-info { min-height: 20px; margin: 9px 0 0; color: var(--success); font-size: 12px; text-align: center; }
+    .camera-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .camera-actions .btn { min-height: 44px; padding: 10px 8px; font-size: 12px; }
+    .divider { height: 1px; margin: 20px 0 16px; background: var(--line); }
+    .attendance-list { display: grid; gap: 9px; }
+    .attendance-list .btn { width: 100%; justify-content: flex-start; min-height: 47px; text-align: left; }
+    .attendance-list .btn span:first-child { width: 23px; flex: 0 0 auto; text-align: center; }
+    .status { min-height: 22px; margin: 13px 0 0; color: var(--gold); font-size: 13px; text-align: center; }
+    .footer { margin: 21px 0 0; color: #777580; font-size: 11px; text-align: center; }
+
+    @media (max-width: 720px) {
+      body { padding: 22px 14px 32px; }
+      .brand { margin-bottom: 20px; }
+      .dashboard { grid-template-columns: 1fr; gap: 13px; }
+      .summary, .attendance { padding: 19px; }
+      .login-panel { padding: 24px 20px; }
+      .time-card { margin-top: 14px; }
+      .logout { margin-top: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand" aria-label="Princeshop attendance">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <p class="brand-name">PRINCESHOP</p>
+        <p class="brand-caption">Absensi tim · Sederhana, aman, dan cepat</p>
+      </div>
+    </header>
+
+    <section id="login" class="panel login-panel" aria-labelledby="login-title">
+      <p class="eyebrow">Portal karyawan</p>
+      <h1 id="login-title" class="login-title">Selamat datang 👋</h1>
+      <p class="subcopy">Masukkan PIN pribadi untuk melanjutkan absensi hari ini.</p>
+      <form id="loginForm">
+        <label class="field-label" for="pin">PIN kamu</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required>
+        <button id="loginButton" class="btn btn-primary btn-block" type="submit">Masuk <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="err" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="main" class="dashboard" aria-label="Dashboard absensi" hidden>
+      <section class="panel summary" aria-label="Ringkasan karyawan">
+        <div class="user-row">
+          <div class="user-avatar" aria-hidden="true">♙</div>
+          <div>
+            <p class="user-label">Login sebagai</p>
+            <p id="nama" class="user-name"></p>
+          </div>
+        </div>
+        <div class="time-card">
+          <p class="time-label">Waktu sekarang</p>
+          <div id="jam" class="clock" aria-live="off">--.--</div>
+          <p id="tgl" class="date"></p>
+        </div>
+        <button class="btn btn-quiet logout" type="button" onclick="logout()">↪ <span>Logout / ganti orang</span></button>
+        <p class="reminder">⚠️ Bergantian memakai HP? Logout sebelum karyawan berikutnya melakukan absensi.</p>
+      </section>
+
+      <section class="panel attendance" aria-labelledby="attendance-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="attendance-title" class="section-title">Absensi hari ini</h2>
+            <p class="section-note">Ambil foto terlebih dahulu untuk melanjutkan.</p>
+          </div>
+        </div>
+        <div class="camera-frame">
+          <div id="cameraPlaceholder" class="camera-placeholder"><span aria-hidden="true">◎</span>Kamera belum dibuka</div>
+          <video id="cam" autoplay playsinline aria-label="Pratinjau kamera" hidden></video>
+          <canvas id="canvas" hidden></canvas>
+          <img id="hasilFoto" alt="Foto untuk absensi">
+        </div>
+        <p id="fotoInfo" class="photo-info" aria-live="polite"></p>
+        <div class="camera-actions">
+          <button class="btn btn-quiet" type="button" onclick="bukaCam()">📸 Buka kamera</button>
+          <button class="btn btn-gold" type="button" onclick="ambilFoto()">Ambil foto</button>
+        </div>
+        <div class="divider"></div>
+        <div class="attendance-list" aria-label="Pilihan waktu absensi">
+          <button class="btn btn-primary" id="btn-MASUK" type="button" onclick="kirim('MASUK')"><span>✓</span><span>Absen masuk</span></button>
+          <button class="btn btn-quiet" id="btn-ISTIRAHAT KELUAR 1" type="button" onclick="kirim('ISTIRAHAT KELUAR 1')"><span>☕</span><span>Keluar istirahat 1</span></button>
+          <button class="btn btn-quiet" id="btn-ISTIRAHAT MASUK 1" type="button" onclick="kirim('ISTIRAHAT MASUK 1')"><span>↩</span><span>Masuk istirahat 1</span></button>
+          <button class="btn btn-quiet" id="btn-ISTIRAHAT KELUAR 2" type="button" onclick="kirim('ISTIRAHAT KELUAR 2')"><span>☕</span><span>Keluar istirahat 2</span></button>
+          <button class="btn btn-quiet" id="btn-ISTIRAHAT MASUK 2" type="button" onclick="kirim('ISTIRAHAT MASUK 2')"><span>↩</span><span>Masuk istirahat 2</span></button>
+          <button class="btn btn-primary" id="btn-PULANG" type="button" onclick="kirim('PULANG')"><span>⌂</span><span>Absen pulang</span></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <p class="footer">Princeshop · Absensi karyawan</p>
+  </main>
+
+  <script>
+    const URL = "https://script.google.com/macros/s/AKfycbxroXxxkliIVYXuHcuNuwCeJqsVolsz43p10nAm960TqhTXV4GQx_PboHe1ENqqQn3rUA/exec";
+    let DATA = null;
+    let FOTO = "";
+    let STREAM = null;
+    let SEDANG_KIRIM = false;
+    let CLOCK_TIMER = null;
+    const JENIS = ["MASUK", "ISTIRAHAT KELUAR 1", "ISTIRAHAT MASUK 1", "ISTIRAHAT KELUAR 2", "ISTIRAHAT MASUK 2", "PULANG"];
+
+    function jamNow() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0");
+    }
+
+    function tglNow() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function updateClock() {
+      document.getElementById("jam").innerText = jamNow();
+      document.getElementById("tgl").innerText = new Date().toLocaleDateString("id-ID", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+
+    function resetAttendanceButtons() {
+      JENIS.forEach((jenis) => {
+        const btn = document.getElementById("btn-" + jenis);
+        btn.disabled = false;
+        btn.classList.remove("btn-complete");
+        btn.innerHTML = `<span>${jenis === "PULANG" ? "⌂" : jenis.includes("ISTIRAHAT") ? "☕" : "✓"}</span><span>${jenis === "MASUK" ? "Absen masuk" : jenis === "PULANG" ? "Absen pulang" : jenis.replace("ISTIRAHAT", "istirahat").toLowerCase()}</span>`;
+      });
+    }
+
+    function setAttendanceComplete(jenis, waktu) {
+      const btn = document.getElementById("btn-" + jenis);
+      btn.disabled = true;
+      btn.classList.add("btn-complete");
+      btn.innerHTML = `<span>✓</span><span>Sudah ${jenis} · ${waktu}</span>`;
+    }
+
+    function tutupKamera() {
+      if (STREAM) {
+        STREAM.getTracks().forEach((track) => track.stop());
+        STREAM = null;
+      }
+      const video = document.getElementById("cam");
+      video.srcObject = null;
+      video.hidden = true;
+      document.getElementById("cameraPlaceholder").hidden = false;
+    }
+
+    function logout() {
+      DATA = null;
+      FOTO = "";
+      SEDANG_KIRIM = false;
+      if (CLOCK_TIMER) {
+        clearInterval(CLOCK_TIMER);
+        CLOCK_TIMER = null;
+      }
+      tutupKamera();
+      document.getElementById("hasilFoto").style.display = "none";
+      document.getElementById("fotoInfo").innerText = "";
+      document.getElementById("status").innerText = "";
+      document.getElementById("pin").value = "";
+      document.getElementById("main").hidden = true;
+      document.getElementById("login").hidden = false;
+      resetAttendanceButtons();
+    }
+
+    async function login(event) {
+      event.preventDefault();
+      const pin = document.getElementById("pin").value.trim();
+      const error = document.getElementById("err");
+      const button = document.getElementById("loginButton");
+      if (!pin) {
+        error.innerText = "Masukkan PIN terlebih dahulu.";
+        return;
+      }
+      button.disabled = true;
+      button.innerText = "Memeriksa PIN...";
+      error.innerText = "";
+      try {
+        const response = await fetch(URL + "?pin=" + encodeURIComponent(pin) + "&t=" + Date.now());
+        if (!response.ok) throw new Error("Server tidak dapat dihubungi. Coba lagi.");
+        const result = await response.json();
+        if (result.error) {
+          error.innerText = result.error;
+          return;
+        }
+        DATA = result;
+        resetAttendanceButtons();
+        if (result.sudah) {
+          JENIS.forEach((jenis) => {
+            if (result.sudah[jenis] && result.sudah[jenis] !== "GAK MASUK") {
+              setAttendanceComplete(jenis, result.sudah[jenis]);
+            }
+          });
+        }
+        document.getElementById("nama").innerText = result.nama;
+        document.getElementById("login").hidden = true;
+        document.getElementById("main").hidden = false;
+        updateClock();
+        if (CLOCK_TIMER) clearInterval(CLOCK_TIMER);
+        CLOCK_TIMER = setInterval(updateClock, 1000);
+      } catch (e) {
+        error.innerText = e.message || "Gagal masuk. Periksa koneksi internet lalu coba lagi.";
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Masuk <span aria-hidden="true">→</span>';
+      }
+    }
+
+    async function bukaCam() {
+      try {
+        tutupKamera();
+        document.getElementById("hasilFoto").style.display = "none";
+        document.getElementById("fotoInfo").innerText = "";
+        FOTO = "";
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        STREAM = stream;
+        const video = document.getElementById("cam");
+        video.srcObject = stream;
+        video.hidden = false;
+        document.getElementById("cameraPlaceholder").hidden = true;
+      } catch (e) {
+        document.getElementById("status").innerText = "Kamera tidak dapat dibuka. Izinkan akses kamera dan coba lagi.";
+      }
+    }
+
+    function ambilFoto() {
+      const video = document.getElementById("cam");
+      if (!STREAM || !video.videoWidth) {
+        document.getElementById("status").innerText = "Buka kamera dan tunggu pratinjau siap terlebih dahulu.";
+        return;
+      }
+      const canvas = document.getElementById("canvas");
+      canvas.width = Math.round(video.videoWidth * 0.3);
+      canvas.height = Math.round(video.videoHeight * 0.3);
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      FOTO = canvas.toDataURL("image/jpeg", 0.3);
+      const image = document.getElementById("hasilFoto");
+      image.src = FOTO;
+      image.style.display = "block";
+      tutupKamera();
+      document.getElementById("fotoInfo").innerText = "✓ Foto berhasil diambil";
+      document.getElementById("status").innerText = "";
+    }
+
+    async function kirim(jenis) {
+      const btn = document.getElementById("btn-" + jenis);
+      if (btn.disabled) {
+        document.getElementById("status").innerText = "Absensi " + jenis + " sudah tercatat hari ini.";
+        return;
+      }
+      if (SEDANG_KIRIM) return;
+      if (!FOTO) {
+        document.getElementById("status").innerText = "Ambil foto terlebih dahulu untuk melakukan absensi.";
+        return;
+      }
+
+      SEDANG_KIRIM = true;
+      btn.disabled = true;
+      const originalLabel = btn.innerHTML;
+      btn.innerHTML = "<span>…</span><span>Mengirim absensi...</span>";
+      document.getElementById("status").innerText = "Mengirim absensi...";
+      try {
+        let lat = 0;
+        let lon = 0;
+        let lokasiStr = "";
+        try {
+          const position = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
+          });
+          lat = position.coords.latitude;
+          lon = position.coords.longitude;
+          lokasiStr = "https://maps.google.com/?q=" + lat + "," + lon;
+        } catch (e) {
+          // Lokasi bersifat opsional; absensi tetap dapat dikirim.
+        }
+
+        const status = jenis === "MASUK" && jamNow() > "08.00" ? "TELAT" : "TEPAT WAKTU";
+        const body = {
+          nama: DATA.nama, tanggal: tglNow(), jam: jamNow(), jenis, status,
+          lat, lon, lokasi: lokasiStr, fotoUrl: FOTO
+        };
+        const response = await fetch(URL, { method: "POST", body: JSON.stringify(body) });
+        if (!response.ok) throw new Error("Server tidak dapat dihubungi. Coba lagi.");
+        const result = await response.json().catch(() => ({}));
+        if (result.error === "DUPLIKAT") {
+          setAttendanceComplete(jenis, jamNow());
+          document.getElementById("status").innerText = result.message || "Absensi ini sudah tercatat.";
+          FOTO = "";
+          document.getElementById("hasilFoto").style.display = "none";
+          return;
+        }
+        if (result.error) throw new Error(result.message || result.error);
+
+        setAttendanceComplete(jenis, jamNow());
+        document.getElementById("status").innerText = "✓ Berhasil: " + jenis;
+        FOTO = "";
+        document.getElementById("hasilFoto").style.display = "none";
+        document.getElementById("fotoInfo").innerText = "";
+        if (jenis === "PULANG") {
+          setTimeout(() => {
+            alert("Absensi pulang berhasil. Kamu akan logout agar HP siap digunakan karyawan berikutnya.");
+            logout();
+          }, 500);
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.innerHTML = originalLabel;
+        document.getElementById("status").innerText = e.message || "Absensi gagal dikirim. Coba lagi.";
+      } finally {
+        SEDANG_KIRIM = false;
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", login);
+  </script>
+</body>
+</html>
